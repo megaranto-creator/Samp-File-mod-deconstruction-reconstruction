@@ -20,6 +20,10 @@ SAMP MODLAB dikembangkan untuk membantu pemain memeriksa, mengelompokkan, membon
 
 Repository ini berisi dokumentasi proyek, kerangka manifest pembaruan, dan alur kerja GitHub Actions untuk membangun aplikasi Windows. Source code aplikasi desktop lengkap dan rilis Windows yang siap diunduh belum dipublikasikan di repository ini. Karena itu, halaman ini belum menjadi tempat mengunduh EXE siap pakai.
 
+## Rencana pengembangan lanjutan
+
+Spesifikasi pengembangan Asset Explorer, Archive Engine, AI Provider Center, AI Agent, pencarian aset, Undo/Redo, dan crash recovery tersedia di [docs/RENCANA_PENGEMBANGAN_AI_AGENT.md](docs/RENCANA_PENGEMBANGAN_AI_AGENT.md). Dokumen tersebut adalah target implementasi, bukan daftar fitur yang sudah tersedia.
+
 ## Rancangan pembaruan aplikasi
 
 Aplikasi desktop direncanakan membaca `latest.json`, membandingkan versi, mengunduh ZIP rilis melalui HTTPS, memeriksa SHA-256, menyiapkan pembaruan, menjaga data pengguna, dan mengembalikan berkas aplikasi ke versi sebelumnya jika pemasangan atau pemeriksaan awal gagal.
