@@ -1,43 +1,43 @@
 # SAMP Modpack Deconstructor & Reconstructor
 
-**An open-source Windows desktop toolkit for GTA San Andreas modpack maintenance.**
+**Perangkat desktop Windows sumber terbuka untuk mengelola modpack GTA San Andreas.**
 
-SAMP MODLAB is being developed to help players inspect, organize, deconstruct, modify, validate, and reconstruct GTA San Andreas modpacks with recoverable file operations.
+SAMP MODLAB dikembangkan untuk membantu pemain memeriksa, mengelompokkan, membongkar, mengubah, memvalidasi, dan menyusun kembali modpack GTA San Andreas dengan operasi berkas yang dapat dipulihkan.
 
-## Planned and implemented project areas
+## Fitur dan area pengembangan
 
-- Folder and archive inventory for GTA SA modpacks.
-- Asset grouping and metadata inspection.
-- Workspace-based editing, with optional direct-folder operations.
-- File replacement and removal with snapshots, backup, and rollback.
-- Transaction journal and recovery after an interrupted operation.
-- Duplicate and selected configuration-conflict checks.
-- Crash-log triage with optional AI-assisted diagnosis.
-- Reversible repair proposals, such as quarantining a suspected mod or restoring a saved version.
-- Windows desktop packaging and an integrity-checked update channel.
+- Inventaris folder dan arsip modpack GTA SA.
+- Pengelompokan aset dan pemeriksaan metadata.
+- Penyuntingan melalui ruang kerja salinan, dengan pilihan penyuntingan langsung ke folder sumber.
+- Penggantian dan penghapusan berkas dengan snapshot, cadangan, dan pemulihan perubahan.
+- Jurnal transaksi dan pemulihan jika proses terhenti.
+- Pemeriksaan duplikasi dan potensi konflik konfigurasi tertentu.
+- Pemeriksaan log crash dengan bantuan diagnosis AI opsional.
+- Usulan perbaikan yang dapat dibatalkan, misalnya mengarantina mod yang dicurigai atau memulihkan versi tersimpan.
+- Pembuatan paket aplikasi Windows dan rancangan pembaruan yang memeriksa integritas berkas.
 
-## Repository status
+## Status repository
 
-The repository currently contains the public project description, update manifest scaffold, and a Windows GitHub Actions workflow. **The complete desktop application source and a signed/published Windows release have not yet been added here.** Until those are published, this repository is not a download page for a ready-to-run EXE.
+Repository ini berisi dokumentasi proyek, kerangka manifest pembaruan, dan alur kerja GitHub Actions untuk membangun aplikasi Windows. Source code aplikasi desktop lengkap dan rilis Windows yang siap diunduh belum dipublikasikan di repository ini. Karena itu, halaman ini belum menjadi tempat mengunduh EXE siap pakai.
 
-## Auto-update design
+## Rancangan pembaruan aplikasi
 
-The desktop application will read `latest.json`, compare versions, download a ZIP release over HTTPS, verify its SHA-256 digest, stage the update, preserve user data, and roll back program files if installation or startup verification fails.
+Aplikasi desktop direncanakan membaca `latest.json`, membandingkan versi, mengunduh ZIP rilis melalui HTTPS, memeriksa SHA-256, menyiapkan pembaruan, menjaga data pengguna, dan mengembalikan berkas aplikasi ke versi sebelumnya jika pemasangan atau pemeriksaan awal gagal.
 
-The current manifest intentionally has an empty download URL and checksum. The application must report that no release is available instead of attempting an update.
+Manifest saat ini sengaja belum berisi alamat unduhan dan checksum. Aplikasi harus memberi tahu bahwa belum ada rilis yang tersedia, bukan mencoba mengunduh pembaruan.
 
-## Safety and privacy
+## Keamanan dan privasi
 
-- Back up the GTA SA folder before editing it.
-- Prefer a workspace copy over direct editing of the game installation.
-- AI diagnosis is advisory; repairs must be reversible and verified.
-- The app should never overwrite GTA SA files while performing an application update.
-- Never commit API keys, access tokens, personal crash logs, game executables, copyrighted game assets, or private mod files.
+- Cadangkan folder GTA SA sebelum melakukan perubahan.
+- Utamakan ruang kerja salinan daripada mengedit instalasi game secara langsung.
+- Diagnosis AI hanya berupa saran; setiap perbaikan harus dapat dibatalkan dan diverifikasi.
+- Proses pembaruan aplikasi tidak boleh menimpa berkas GTA SA.
+- Jangan mengunggah kunci API, token akses, log crash pribadi, executable game, aset game berhak cipta, atau mod privat.
 
-## Contributing
+## Kontribusi
 
-Issues and pull requests are welcome. Please include reproducible steps, relevant sanitized logs, and the exact app version. Do not upload copyrighted game files or secrets.
+Laporan masalah dan kontribusi kode sangat terbuka. Sertakan langkah untuk mengulang masalah, log yang sudah disamarkan, serta versi aplikasi yang digunakan. Jangan mengunggah berkas game berhak cipta atau informasi rahasia.
 
-## Disclaimer
+## Penafian
 
-This is an unofficial community project. It is not affiliated with, endorsed by, or sponsored by Rockstar Games or the SA-MP team.
+Proyek komunitas tidak resmi ini tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Rockstar Games maupun tim SA-MP.
