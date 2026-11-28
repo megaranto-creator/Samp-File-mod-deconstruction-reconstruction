@@ -1,0 +1,52 @@
+name: Build Windows application
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          if (Test-Path requirements.txt) {
+            pip install -r requirements.txt
+          }
+          pip install pyinstaller
+
+      - name: Build application
+        shell: pwsh
+        run: |
+          if (!(Test-Path app.py)) {
+            throw "app.py is missing. Add the desktop application source before building."
+          }
+          pyinstaller --noconfirm --clean --windowed --name "SAMP Modpack Deconstructor" --collect-all PySide6 app.py
+
+      - name: Package distribution folder
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "dist/SAMP Modpack Deconstructor/*" -DestinationPath "SAMP-Modpack-Deconstructor-Windows.zip" -Force
+          Get-FileHash "SAMP-Modpack-Deconstructor-Windows.zip" -Algorithm SHA256 | Format-List
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SAMP-Modpack-Deconstructor-Windows.zip
+          generate_release_notes: true
