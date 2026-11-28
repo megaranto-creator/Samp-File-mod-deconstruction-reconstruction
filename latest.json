@@ -1,0 +1,9 @@
+{
+  "app": "SAMP Modpack Deconstructor & Reconstructor",
+  "latest_version": "0.5.0",
+  "channel": "stable",
+  "release_url": "https://github.com/megaranto-creator/Samp-File-mod-deconstruction-reconstruction/releases",
+  "download_url": "",
+  "sha256": "",
+  "notes": "Update channel initialized. A Windows release will be published after the application source and build workflow are connected."
+}
